@@ -16,7 +16,8 @@
 - WSL path to this repo: `/mnt/c/Users/kazuh/vscode/fep-core`.
 - Build and test:
   `wsl -e bash -lc 'cd /mnt/c/Users/kazuh/vscode/fep-core && make setup build test'`
-- Targets: `setup` (toolchain check + build dirs), `build` (static core library), `test` (all unit tests), `demo` (host console demo), `clean`, `all` (build + test).
+- Targets: `setup` (toolchain check, build dirs, and dictionary preparation), `build` (static core library), `test` (all unit tests), `demo` (host console demo), `dict` (download/merge/index SKK dictionaries), `clean`, `all` (build + test).
+- `make setup` downloads `SKK-JISYO.L` and `SKK-JISYO.edict` on first run (~5 MB) and writes `dict/SKK-JISYO.all.{utf8,idx}`. `dict/` is git-ignored; a fresh clone needs one networked `make setup`.
 - `make test` runs every test; there is no single-test filter yet.
 - Host demo (run inside WSL): `make demo`. `FEP_DEMO_DEBUG=1` prints the two-bunsetsu span and matching dictionary entry; `FEP_DEMO_PLAIN=1` keeps output line-oriented for pipes. `Ctrl-T` toggles, `Ctrl-C` quits.
 - The demo TUI uses **ncursesw** (`libncurses-dev`, installed in WSL via `wsl -u root apt-get install -y libncurses-dev`). Link flags come from `pkg-config --libs ncursesw`. Only `src/hal/screen.c` includes curses; the core has no curses dependency. Wide-char API needs `_XOPEN_SOURCE_EXTENDED` in that file.
