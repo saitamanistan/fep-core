@@ -1,0 +1,15 @@
+# FEP session
+TOGGLE
+k
+o
+n
+n
+i
+c
+h
+i
+w
+a
+SPACE
+ENTER => 今日は
+TOGGLE

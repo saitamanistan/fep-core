@@ -1,0 +1,13 @@
+# FEP session
+TOGGLE
+k
+y
+o
+u
+h
+a
+SPACE
+LEFT
+ENTER => 今日
+ENTER => は
+TOGGLE
